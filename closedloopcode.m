@@ -2,23 +2,23 @@ clc;
 clear;
 close all;
 
-M = 1.0;
-m = 0.2;
-l = 0.5;
-g = 9.81;
-b = 0.1;
-I = 0.006;
+p.M = 1.0;
+p.m = 0.2;
+p.l = 0.5;
+p.g = 9.81;
+p.b = 0.1;
+p.I = 0.006;
 
-denom = I*(M+m)+M*m*l^2; 
+denom = p.I*(p.M+p.m)+p.M*p.m*p.l^2; 
 
 A = [0      1              0           0;
-    0 -(I+m*l^2)*b/denom  (m^2*g*l^2)/denom   0;
+    0 -(p.I+p.m*p.l^2)*p.b/denom  (p.m^2*p.g*p.l^2)/denom   0;
     0      0              0           1;
-    0 -(m*l*b)/denom       m*g*l*(M+m)/denom  0];
+    0 -(p.m*p.l*p.b)/denom       p.m*p.g*p.l*(p.M+p.m)/denom  0];
 B = [     0;
-    (I+m*l^2)/denom;
+    (p.I+p.m*p.l^2)/denom;
     0;
-    m*l/denom];
+    p.m*p.l/denom];
 C = [1 0 0 0;
     0 0 1 0];
 D = [0;
@@ -95,3 +95,5 @@ end
 
 set(findall(gcf, 'Type', 'text'), 'Color', 'k');
 set(findall(gcf, 'Type', 'line'), 'LineWidth', 2);
+
+animate_cartpole(t,x, p);
