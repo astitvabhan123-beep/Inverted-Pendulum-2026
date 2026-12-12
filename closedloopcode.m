@@ -48,7 +48,7 @@ r =0.2*ones(size(t));
 x0 = [0; 0; deg2rad(5); 0];
 [y, tOut, x] = initial(sys_cl, x0, t);
 
-figure('Name','Open Loop Cart-Pole Results', ...
+figure('Name','Closed Loop Cart-Pole Results', ...
     'Color','b');
 
 subplot(2,2,1);
